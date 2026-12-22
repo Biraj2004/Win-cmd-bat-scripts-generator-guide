@@ -13,7 +13,7 @@ cd /d "%~dp0"
 ::                Group By = None until you explicitly revert it.
 ::                - Overrides all HKLM FolderTypes TopViews containing GroupBy in HKCU\...\FolderTypes
 ::                  (setting GroupBy="" while preserving sort order, columns, and view layouts).
-::                - Raises Shell BagMRU Size from the 5,000 default to 20,000 in both Desktop Explorer
+::                - Raises Shell BagMRU Size from the 5,000 default to 25,000 in both Desktop Explorer
 ::                  and Open/Save File Selection Dialog (ComDlg) hives so folder views are not evicted.
 ::                - Normalizes all existing grouped Shell Bags and sets AllFolders\Shell defaults to
 ::                  GroupView=0 across Desktop Explorer and File Selection Dialogs.
@@ -77,7 +77,7 @@ $dialogBagsRoot   = "$dialogShellRoot\Bags"
 $hkcuFolderTypes  = 'Software\Microsoft\Windows\CurrentVersion\Explorer\FolderTypes'
 $hklmFolderTypes  = 'SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\FolderTypes'
 $emptyGuid        = '{00000000-0000-0000-0000-000000000000}'
-$targetBagMruSize = 20000
+$targetBagMruSize = 25000
 
 $shellNotifySrc = @'
 using System;
@@ -794,9 +794,9 @@ function Invoke-ApplyGroupByNone {
         }
     }
 
-    # 7b. Raise BagMRU Size to 20,000 in Desktop Explorer & File Dialog hives
+    # 7b. Raise BagMRU Size to 25,000 in Desktop Explorer & File Dialog hives
     Write-Host ''
-    Write-Host '[PROCESSING] Raising BagMRU Size capacity (5,000 -> 20,000) & setting AllFolders defaults...' -ForegroundColor Cyan
+    Write-Host '[PROCESSING] Raising BagMRU Size capacity (5,000 -> 25,000) & setting AllFolders defaults...' -ForegroundColor Cyan
     Write-Host $dividerLight -ForegroundColor Gray
 
     foreach ($shellRoot in @($desktopShellRoot, $dialogShellRoot)) {
@@ -1076,7 +1076,7 @@ function Invoke-RevertGroupByNone {
         Remove-RegistrySubKeyIfEmpty -RootKey ([Microsoft.Win32.Registry]::CurrentUser) -SubKeyPath $hkcuFolderTypes
         foreach ($shellRoot in @($desktopShellRoot, $dialogShellRoot)) {
             $mru = Get-RegistryRawValue -RootKey ([Microsoft.Win32.Registry]::CurrentUser) -SubKeyPath $shellRoot -ValueName 'BagMRU Size'
-            if ($mru.ValueExists -and [int]$mru.Value -eq $targetBagMruSize) {
+            if ($mru.ValueExists -and [int]$mru.Value -in @(20000, $targetBagMruSize)) {
                 Remove-RegistryRawValue -RootKey ([Microsoft.Win32.Registry]::CurrentUser) -SubKeyPath $shellRoot -ValueName 'BagMRU Size'
                 $grandRestored++
             }
@@ -1232,7 +1232,7 @@ if ($selectedAction -eq '4') {
     $useGuard = ($selectedAction -eq '1')
     if (-not $forceMode) {
         Write-Host $dividerHeavy -ForegroundColor Yellow
-        Write-Host ' WARNING: This will override FolderTypes templates in HKCU, increase BagMRU Size to 20,000,' -ForegroundColor Yellow
+        Write-Host ' WARNING: This will override FolderTypes templates in HKCU, increase BagMRU Size to 25,000,' -ForegroundColor Yellow
         Write-Host '          clear GroupView in Explorer & File Dialog Shell Bags, and set AllFolders = None.' -ForegroundColor Yellow
         if ($useGuard) {
             Write-Host '          It will also compile & launch GroupByNoneGuard.exe (0% idle CPU) at Windows startup.' -ForegroundColor Yellow

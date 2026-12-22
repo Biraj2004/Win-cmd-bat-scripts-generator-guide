@@ -35,6 +35,8 @@ Every multi-platform script in the repository is built as part of a 1:1 twin pai
 | **Restart Windows Explorer** | [`Win_Restart_Windows_Explorer.bat`](./Win_Restart_Windows_Explorer.bat) | *N/A (Windows Explorer Specific)* | Gracefully terminates and relaunches `explorer.exe` to instantly refresh desktop, taskbar, and file explorer shell modifications without rebooting. |
 | **Wi-Fi Card Switcher & Auto-Connect** | [`Win_Toggle_WiFi_Adapters_And_Auto_Connect.bat`](./Win_Toggle_WiFi_Adapters_And_Auto_Connect.bat) | *N/A (Windows Hardware Specific)* | Controls and switches between MediaTek Wi-Fi 6 MT7921 and TP-Link Wireless USB adapters, toggles cards independently or together, provisions profiles, and auto-connects to `BIRAJ HOME 5GHz`. |
 | **ArtCraft Creative Suite Downloader** | [`Win_Download_ArtCraft_Suite_Apps.bat`](./Win_Download_ArtCraft_Suite_Apps.bat) | [`macOS_Download_ArtCraft_Suite_Apps.sh`](./Mac-Equivalent-Scripts/macOS_Download_ArtCraft_Suite_Apps.sh) | Dynamically discovers and downloads the latest standalone installers for all 14 ArtCraft apps (PhotoCraft, VectorCraft, FilmCraft, etc.) for Windows x64 (`.msi`) and macOS (`.dmg`), manages structured folders, skips up-to-date files, archives older versions, and generates an inventory manifest. |
+| **VS Code -> RS Code Default Switcher** | [`Win_Replace_VSCode_With_RSCode.bat`](./Win_Replace_VSCode_With_RSCode.bat) | *N/A (Windows Registry Specific)* | Auto-detects the default code editor via `AssocQueryString`; redirects VS Code's active double-click ProgIDs to RS Code (`rscode.exe`) while preserving explicit VS Code launches (`Open with Code`, `Applications\Code.exe`, `OpenWithList`, `code` CLI, `vscode://`), with automatic backup and full reversal. |
+| **Explorer Group By = None Lock & Guard** | [`Win_Disable_Explorer_Group_By_And_Keep_None.bat`](./Win_Disable_Explorer_Group_By_And_Keep_None.bat) | *N/A (Windows Explorer Specific)* | Overrides all 21 HKLM `FolderTypes` `GroupBy` templates (`Downloads`, `Home`, `Libraries`, `Search`) in `HKCU`, raises `BagMRU Size` to `25,000`, clears Desktop & Open/Save Dialog `Bags` + `AllFolders`, optionally runs a 0%-idle-CPU `RegNotifyChangeKeyValue` guard (`GroupByNoneGuard.exe`), and supports full reversal. |
 
 ---
 
@@ -78,6 +80,12 @@ To pass a custom MPV executable path:
 Win_Set_MPV_As_Default_Video_Player.bat "C:\your\path\to\mpv.exe"
 ```
 
+System utilities also support direct CLI flags alongside their interactive menus:
+```cmd
+Win_Replace_VSCode_With_RSCode.bat --audit
+Win_Disable_Explorer_Group_By_And_Keep_None.bat --audit
+```
+
 ### Running on macOS
 Make the `.sh` file executable and run it from Terminal:
 
@@ -100,6 +108,8 @@ chmod +x Mac-Equivalent-Scripts/macOS_Set_MPV_As_Default_Video_Player.sh
 │   └── WIN_SCRIPT_STYLE_GUIDE.md
 ├── Mac-Equivalent-Scripts/
 │   ├── macOS_Add_Prefix_Numberring_Based_On_Creation_Date_Ascending.sh
+│   ├── macOS_Add_Remove_Copy_Path_Context_Menu.sh
+│   ├── macOS_Download_ArtCraft_Suite_Apps.sh
 │   ├── macOS_Fix_Double_Extensions_And_Convert_Webm_To_Mp4.sh
 │   ├── macOS_Install_FFmpeg_And_Set_Env_Path.sh
 │   ├── macOS_Remove_Hamaracollege_Text_From_Udemy_Videos.sh
@@ -108,14 +118,19 @@ chmod +x Mac-Equivalent-Scripts/macOS_Set_MPV_As_Default_Video_Player.sh
 │   └── macOS_Strip_Mismatched_Numbered_Prefix.sh
 ├── README.md
 ├── Win_Add_Prefix_Numberring_Based_On_Creation_Date_Ascending.bat
+├── Win_Add_Remove_Copy_Path_Context_Menu.bat
 ├── Win_Clean_Explorer_Context_Menu_Entries.bat
+├── Win_Disable_Explorer_Group_By_And_Keep_None.bat
+├── Win_Download_ArtCraft_Suite_Apps.bat
 ├── Win_Fix_Double_Extensions_And_Convert_Webm_To_Mp4.bat
 ├── Win_Install_FFmpeg_And_Set_Env_Path.bat
 ├── Win_Remove_Hamaracollege_Text_From_Udemy_Videos.bat
+├── Win_Replace_VSCode_With_RSCode.bat
 ├── Win_Restart_Windows_Explorer.bat
 ├── Win_Set_MPV_As_Default_Video_Player.bat
 ├── Win_Setup_Stremio_To_Play_In_MPV.bat
 ├── Win_Strip_Mismatched_Numbered_Prefix.bat
+├── Win_system-pdf-files-icon-only.bat
 └── Win_Toggle_WiFi_Adapters_And_Auto_Connect.bat
 ```
 
