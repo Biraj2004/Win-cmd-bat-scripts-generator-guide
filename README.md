@@ -37,6 +37,7 @@ Every multi-platform script in the repository is built as part of a 1:1 twin pai
 | **ArtCraft Creative Suite Downloader** | [`Win_Download_ArtCraft_Suite_Apps.bat`](./Win_Download_ArtCraft_Suite_Apps.bat) | [`macOS_Download_ArtCraft_Suite_Apps.sh`](./Mac-Equivalent-Scripts/macOS_Download_ArtCraft_Suite_Apps.sh) | Dynamically discovers and downloads the latest standalone installers for all 14 ArtCraft apps (PhotoCraft, VectorCraft, FilmCraft, etc.) for Windows x64 (`.msi`) and macOS (`.dmg`), manages structured folders, skips up-to-date files, archives older versions, and generates an inventory manifest. |
 | **VS Code -> RS Code Default Switcher** | [`Win_Replace_VSCode_With_RSCode.bat`](./Win_Replace_VSCode_With_RSCode.bat) | *N/A (Windows Registry Specific)* | Auto-detects the default code editor via `AssocQueryString`; redirects VS Code's active double-click ProgIDs to RS Code (`rscode.exe`) while preserving explicit VS Code launches (`Open with Code`, `Applications\Code.exe`, `OpenWithList`, `code` CLI, `vscode://`), with automatic backup and full reversal. |
 | **Explorer Group By = None Lock & Guard** | [`Win_Disable_Explorer_Group_By_And_Keep_None.bat`](./Win_Disable_Explorer_Group_By_And_Keep_None.bat) | *N/A (Windows Explorer Specific)* | Overrides all 21 HKLM `FolderTypes` `GroupBy` templates (`Downloads`, `Home`, `Libraries`, `Search`) in `HKCU`, raises `BagMRU Size` to `25,000`, clears Desktop & Open/Save Dialog `Bags` + `AllFolders`, optionally runs a 0%-idle-CPU `RegNotifyChangeKeyValue` guard (`GroupByNoneGuard.exe`), and supports full reversal. |
+| **YT Rust Downloader Suite Installer & PATH Manager** | [`Win_Install_YT_Downloader_Tools_And_Set_Env_Path.bat`](./Win_Install_YT_Downloader_Tools_And_Set_Env_Path.bat) | *N/A (Windows Tooling Suite)* | Audits, installs, updates, verifies (SHA-256 + magic bytes), and safely configures User `Path` (`REG_EXPAND_SZ`-preserving) for all 5 suite tools used by YT Rust Downloader: `yt-dlp`, `FFmpeg` + `FFprobe` + `FFplay`, `Deno` (`>= 2.3.0`), `Node.js LTS` (`>= 22.0.0`), and `YT Rust Downloader`. |
 
 ---
 
@@ -84,6 +85,7 @@ System utilities also support direct CLI flags alongside their interactive menus
 ```cmd
 Win_Replace_VSCode_With_RSCode.bat --audit
 Win_Disable_Explorer_Group_By_And_Keep_None.bat --audit
+Win_Install_YT_Downloader_Tools_And_Set_Env_Path.bat --audit
 ```
 
 ### Running on macOS
@@ -124,6 +126,7 @@ chmod +x Mac-Equivalent-Scripts/macOS_Set_MPV_As_Default_Video_Player.sh
 ├── Win_Download_ArtCraft_Suite_Apps.bat
 ├── Win_Fix_Double_Extensions_And_Convert_Webm_To_Mp4.bat
 ├── Win_Install_FFmpeg_And_Set_Env_Path.bat
+├── Win_Install_YT_Downloader_Tools_And_Set_Env_Path.bat
 ├── Win_Remove_Hamaracollege_Text_From_Udemy_Videos.bat
 ├── Win_Replace_VSCode_With_RSCode.bat
 ├── Win_Restart_Windows_Explorer.bat
